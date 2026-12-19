@@ -25,7 +25,7 @@
     }
 
     .divcontain {
-        @apply w-full flex justify-center content-start flex-wrap max-w-[1700px] px-3
+        @apply w-full flex justify-center content-start flex-wrap max-w-[1700px]
     }
 
     @media (min-width:2000px) {
@@ -34,7 +34,7 @@
         }
     }
 
-    .activeNav{
+    .activeNav {
         @apply bg-primary
     }
 }
@@ -55,4 +55,14 @@
     --color-text-primary: #F8FAFC;
     --color-text-secondary: #CBD5E1;
     --color-text-muted: #94A3B8;
+}
+
+.hero-swiper .swiper-pagination-bullet {
+    background-color: #94A3B8;
+    opacity: 0.6;
+}
+
+.hero-swiper .swiper-pagination-bullet-active {
+    background-color: var(--color-primary);
+    opacity: 1;
 }
