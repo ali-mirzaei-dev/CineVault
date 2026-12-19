@@ -17,3 +17,42 @@
     --color-text-secondary: #CBD5E1;
     --color-text-muted: #94A3B8;
 }
+
+@layer components {
+
+    .parent {
+        @apply w-full flex justify-center items-center
+    }
+
+    .divcontain {
+        @apply w-full flex justify-center content-start flex-wrap max-w-[1700px] px-3
+    }
+
+    @media (min-width:2000px) {
+        .divcontain {
+            @apply container
+        }
+    }
+
+    .activeNav{
+        @apply bg-primary
+    }
+}
+
+:root {
+    --color-background: #0B0F17;
+    --color-card: #1C1F2E;
+    --color-secondary: #202438;
+
+    --color-primary: #8B5CF6;
+    --color-primary-hover: #7C3AED;
+    --color-primary-light: #A78BFA;
+
+    --color-accent: #EC4899;
+
+    --color-border: #2D3748;
+
+    --color-text-primary: #F8FAFC;
+    --color-text-secondary: #CBD5E1;
+    --color-text-muted: #94A3B8;
+}
