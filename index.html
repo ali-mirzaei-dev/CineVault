@@ -151,23 +151,118 @@
             </section>
 
             <!--==================#2-2 SEARCH BAR & SORT ==================-->
+            <section class="w-full flex flex-wrap gap-5 px-3 mt-10">
 
-            <section class="w-full px-3 mt-10">
+                <!--=======#2-2-1 SEARCH BAR =======-->
                 <div class="relative w-full">
                     <label class="sr-only" for="globalSearch">Search for movies and TV shows</label>
 
-                    <!-- Search Icon -->
                     <svg class="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="m21 21-4.34-4.34" />
                         <circle cx="11" cy="11" r="8" />
                     </svg>
 
-                    <!-- Search Input -->
                     <input id="globalSearch" type="search" name="q" autocomplete="off" placeholder="Search for movies and TV shows" class="h-12 w-full border border-border text-text-primary bg-surface pl-10 pr-14 text-[16px] text-text rounded-full placeholder:text-text-secondary/80 transition-colors focus:border-primary/60 focus:outline-none focus:ring-2 focus:ring-primary/20 sm:text-sm">
                 </div>
+
+                <!--=======#2-2-2 SORT BAR =======-->
+                <ul class="grid w-full grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-10 *:text-center *:text-text-primary *:rounded-full *:capitalize *:px-4 *:py-2 *:border-2 *:border-border">
+                    <li data-genere="all" class="activeNav">all</li>
+                    <li data-genere="action">action</li>
+                    <li data-genere="drama">drama</li>
+                    <li data-genere="comedy">comedy</li>
+                    <li data-genere="sci-fi">sci-fi</li>
+                    <li data-genere="fantasy">fantasy</li>
+                    <li data-genere="crime">crime</li>
+                    <li data-genere="thriller">thriller</li>
+                    <li data-genere="horror">horror</li>
+                    <li data-genere="adventure">adventure</li>
+                </ul>
             </section>
 
+            <!--==================#2-3 TRENDING NOW ==================-->
+            <section class="w-full px-3 flex flex-wrap gap-5 mt-10">
 
+                <!--=======#2-3-1 TITILE =======-->
+                <h2 class="text-text-primary text-3xl capitalize flex gap-4 items-center">
+                    <i class="icon text-3xl text-primary mt-1"></i>
+                    trending now
+                </h2>
+
+                <!--=======#2-3-2 CARDS =======-->
+                <div class="w-full grid grid-rows-2 grid-cols-2 lg:grid-rows-1 lg:grid-cols-5 gap-8 *:border-2 *:rounded-lg *:border-border">
+
+                    <!-- Card 1 -->
+                    <div class="group relative aspect-[2/3] overflow-hidden bg-cover bg-center"
+                        style="background-image: url('src/assets/images/1.jpg')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                            <h3 class="absolute bottom-10 p-3 text-md font-semibold text-white">Dune: Part Two</h3>
+                        </div>
+                        <div class="absolute bottom-0 left-0 flex items-center gap-1 bg-black/30 rounded-lg px-2 py-1">
+                            <svg class="h-3.5 w-3.5 fill-yellow-400" viewBox="0 0 24 24">
+                                <path d="M12 2l2.94 6.36 6.96.8-5.16 4.73 1.4 6.86L12 17.27l-6.14 3.48 1.4-6.86L2.1 9.16l6.96-.8L12 2z" />
+                            </svg>
+                            <span class="text-xs font-bold text-white">8.5</span>
+                        </div>
+                    </div>
+                    <!-- Card 1 -->
+                    <div class="group relative aspect-[2/3] overflow-hidden bg-cover bg-center"
+                        style="background-image: url('src/assets/images/1.jpg')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                            <h3 class="absolute bottom-10 p-3 text-md font-semibold text-white">Dune: Part Two</h3>
+                        </div>
+                        <div class="absolute bottom-0 left-0 flex items-center gap-1 bg-black/30 rounded-lg px-2 py-1">
+                            <svg class="h-3.5 w-3.5 fill-yellow-400" viewBox="0 0 24 24">
+                                <path d="M12 2l2.94 6.36 6.96.8-5.16 4.73 1.4 6.86L12 17.27l-6.14 3.48 1.4-6.86L2.1 9.16l6.96-.8L12 2z" />
+                            </svg>
+                            <span class="text-xs font-bold text-white">8.5</span>
+                        </div>
+                    </div>
+                    <!-- Card 1 -->
+                    <div class="group relative aspect-[2/3] overflow-hidden bg-cover bg-center"
+                        style="background-image: url('src/assets/images/1.jpg')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                            <h3 class="absolute bottom-10 p-3 text-md font-semibold text-white">Dune: Part Two</h3>
+                        </div>
+                        <div class="absolute bottom-0 left-0 flex items-center gap-1 bg-black/30 rounded-lg px-2 py-1">
+                            <svg class="h-3.5 w-3.5 fill-yellow-400" viewBox="0 0 24 24">
+                                <path d="M12 2l2.94 6.36 6.96.8-5.16 4.73 1.4 6.86L12 17.27l-6.14 3.48 1.4-6.86L2.1 9.16l6.96-.8L12 2z" />
+                            </svg>
+                            <span class="text-xs font-bold text-white">8.5</span>
+                        </div>
+                    </div>
+                    <!-- Card 1 -->
+                    <div class="group relative aspect-[2/3] overflow-hidden bg-cover bg-center"
+                        style="background-image: url('src/assets/images/1.jpg')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                            <h3 class="absolute bottom-10 p-3 text-md font-semibold text-white">Dune: Part Two</h3>
+                        </div>
+                        <div class="absolute bottom-0 left-0 flex items-center gap-1 bg-black/30 rounded-lg px-2 py-1">
+                            <svg class="h-3.5 w-3.5 fill-yellow-400" viewBox="0 0 24 24">
+                                <path d="M12 2l2.94 6.36 6.96.8-5.16 4.73 1.4 6.86L12 17.27l-6.14 3.48 1.4-6.86L2.1 9.16l6.96-.8L12 2z" />
+                            </svg>
+                            <span class="text-xs font-bold text-white">8.5</span>
+                        </div>
+                    </div>
+                    <!-- Card 1 -->
+                    <div class="group relative aspect-[2/3] overflow-hidden bg-cover bg-center"
+                        style="background-image: url('src/assets/images/1.jpg')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                            <h3 class="absolute bottom-10 p-3 text-md font-semibold text-white">Dune: Part Two</h3>
+                        </div>
+                        <div class="absolute bottom-0 left-0 flex items-center gap-1 bg-black/30 rounded-lg px-2 py-1">
+                            <svg class="h-3.5 w-3.5 fill-yellow-400" viewBox="0 0 24 24">
+                                <path d="M12 2l2.94 6.36 6.96.8-5.16 4.73 1.4 6.86L12 17.27l-6.14 3.48 1.4-6.86L2.1 9.16l6.96-.8L12 2z" />
+                            </svg>
+                            <span class="text-xs font-bold text-white">8.5</span>
+                        </div>
+                    </div>
+
+                   
+
+                </div>
+
+            </section>
 
 
 
