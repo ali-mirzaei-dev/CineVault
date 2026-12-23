@@ -156,9 +156,6 @@ async function getArray(name, id = "") {
 
 
 
-
-
-// console.log(finalResult);
 const first = await getArray("oppenheimer")
 
 console.log(first)

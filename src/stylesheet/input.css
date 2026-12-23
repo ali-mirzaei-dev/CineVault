@@ -66,3 +66,32 @@
     background-color: var(--color-primary);
     opacity: 1;
 }
+
+/*================== CUSTOM SCROLLBAR STYLE ==================*/
+html,
+.detail-modal {
+    scrollbar-width: thin;
+    scrollbar-color: #8B5CF6 #1C1F2E;
+}
+
+html::-webkit-scrollbar,
+.detail-modal::-webkit-scrollbar {
+    width: 8px;
+}
+
+html::-webkit-scrollbar-track,
+.detail-modal::-webkit-scrollbar-track {
+    background-color: #1C1F2E;
+}
+
+html::-webkit-scrollbar-thumb,
+.detail-modal::-webkit-scrollbar-thumb {
+    background-color: #8B5CF6;
+    border-radius: 20px;
+    border: 2px solid #1C1F2E;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+.detail-modal::-webkit-scrollbar-thumb:hover {
+    background-color: #7C3AED;
+}
