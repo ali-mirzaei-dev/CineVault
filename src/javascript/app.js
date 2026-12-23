@@ -7,6 +7,7 @@ import 'swiper/css/navigation'
 import 'swiper/css/pagination'
 import 'swiper/css/effect-fade'
 
+import titles from '../data/titles.json'
 
 const heroSwiper = new Swiper('.hero-swiper', {
     modules: [Pagination, Autoplay, EffectFade],
@@ -156,6 +157,20 @@ async function getArray(name, id = "") {
 
 
 
-const first = await getArray("Oppenheimer")
+// const first = await getArray("Oppenheimer")
 
-console.log(first)
+// console.log(first)
+
+// const oppenheimer = titles.find(title => title.title === 'The Last of Us')
+
+// console.log(oppenheimer)
+// console.log(oppenheimer.poster)
+
+// const testImage = document.createElement('img')
+
+// testImage.src = oppenheimer.backdrop
+// testImage.alt = oppenheimer.title
+
+// testImage.className = 'w-64 rounded-xl'
+
+// document.body.append(testImage)
