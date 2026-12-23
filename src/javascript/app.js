@@ -156,6 +156,6 @@ async function getArray(name, id = "") {
 
 
 
-const first = await getArray("oppenheimer")
+const first = await getArray("Oppenheimer")
 
 console.log(first)
