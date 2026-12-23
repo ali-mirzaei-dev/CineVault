@@ -75,7 +75,7 @@ async function searchByTitle(title) {
     return getData(url)
 }
 
-async function getTitleDetailByID(titleID) {
+async function getDetailByID(titleID) {
 
     const url = `${baseURL}title/${titleID}/details/`
 
@@ -83,7 +83,7 @@ async function getTitleDetailByID(titleID) {
 
 }
 
-async function getTitleCast(titleID) {
+async function getCast(titleID) {
 
     const url = `${baseURL}title/${titleID}/cast-crew/`
 
@@ -91,9 +91,74 @@ async function getTitleCast(titleID) {
 
 }
 
-const titleSearchResults = await searchByTitle("breaking bad")
-const titleID = titleSearchResults.title_results[0].id
 
-const cast = await getTitleCast(titleID)
-const topCasts = cast.filter(person => person.type === "Cast").slice(0, 5)
+async function getArray(name, id = "") {
 
+    // ------- Getting the ID of the movie
+    let titleSearchResults
+
+    if (id === "") {
+        titleSearchResults = await searchByTitle(name)
+        id = titleSearchResults.title_results[0].id
+    }
+
+
+    // ------- Getting the details of the movie
+    const titleDetail = await getDetailByID(id)
+    const cast = await getCast(id)
+    const topCasts = cast.filter(val => val.type === "Cast").slice(0, 5)
+
+    const finalResult = {
+        // Basic information
+        id: titleDetail.id,
+        title: titleDetail.title,
+        originalTitle: titleDetail.original_title,
+        type: titleDetail.type,
+        year: titleDetail.year,
+        releaseDate: titleDetail.release_date,
+        endYear: titleDetail.end_year,
+
+        // Images
+        poster: titleDetail.poster,
+        posterLarge: titleDetail.posterLarge,
+        backdrop: titleDetail.backdrop,
+
+        // Ratings
+        userRating: titleDetail.user_rating,
+        criticScore: titleDetail.critic_score,
+        usRating: titleDetail.us_rating,
+        contentRatings: titleDetail.content_ratings,
+
+        // Description
+        overview: titleDetail.plot_overview,
+        reviewSummary: titleDetail.review_summary,
+        recommendation: titleDetail.will_you_like_this,
+
+        // Categories
+        genres: titleDetail.genre_names,
+        originalLanguage: titleDetail.original_language,
+
+        // Additional information
+        runtime: titleDetail.runtime_minutes,
+        trailer: titleDetail.trailer,
+        trailerThumbnail: titleDetail.trailer_thumbnail,
+        network: titleDetail.network_names,
+
+        // Popularity
+        popularity: titleDetail.popularity_percentile,
+
+        // Cast
+        cast: topCasts
+    }
+
+    return finalResult
+}
+
+
+
+
+
+// console.log(finalResult);
+const first = await getArray("oppenheimer")
+
+console.log(first)
