@@ -180,7 +180,7 @@
             </section>
 
             <!--==================#2-2 SEARCH BAR & SORT ==================-->
-            <section id="genres" class="w-full flex flex-wrap gap-5 px-5 mt-10">
+            <section id="genres" class="w-full flex flex-wrap gap-5 px-5 mt-10 relative">
 
                 <!--=======#2-2-1 SEARCH BAR =======-->
                 <div class="relative w-full">
@@ -194,19 +194,8 @@
                     <input id="globalSearch" type="search" name="q" autocomplete="off" placeholder="Search for movies and TV shows" class="h-12 w-full border border-border text-text-primary bg-surface pl-10 pr-14 text-[16px] text-text rounded-full placeholder:text-text-secondary/80 transition-colors focus:border-primary/60 focus:outline-none focus:ring-2 focus:ring-primary/20 sm:text-sm">
                 </div>
 
-                <!--=======#2-2-2 SORT BAR =======-->
-                <ul class="grid w-full grid-cols-2 gap-2.5 duration-400 cursor-pointer sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-10 *:text-center *:text-text-primary *:rounded-full *:capitalize *:px-4 *:py-2 *:border-2 *:border-border">
-                    <li data-genere="all" class="activeNav">all</li>
-                    <li data-genere="action">action</li>
-                    <li data-genere="drama">drama</li>
-                    <li data-genere="comedy">comedy</li>
-                    <li data-genere="sci-fi">sci-fi</li>
-                    <li data-genere="fantasy">fantasy</li>
-                    <li data-genere="crime">crime</li>
-                    <li data-genere="thriller">thriller</li>
-                    <li data-genere="horror">horror</li>
-                    <li data-genere="adventure">adventure</li>
-                </ul>
+                <div id="searchResults" class="absolute left-0 right-0 top-full z-50 mt-3 hidden max-h-120 overflow-y-auto rounded-2xl border border-white/10 bg-[#111522]/95 p-2 shadow-2xl shadow-black/50 backdrop-blur-xl"></div>
+                
             </section>
 
             <!--==================#2-3 TRENDING NOW ==================-->

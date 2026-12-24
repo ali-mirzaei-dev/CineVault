@@ -382,16 +382,156 @@ function render() {
 
 }
 
-
 const watchlist = document.getElementById('watchlist')
 watchlist.addEventListener("click", async () => {
 
-    const first = await dynamicTitles("gone girl")
+    const first = await dynamicTitles("The Illusionist")
     detailPanel.classList.remove("hidden")
     render()
 })
 
+const globalSearch = document.getElementById('globalSearch')
+const searchResults = document.getElementById('searchResults')
 
-const image = await getCelebrityImage("Aaron Paul")
+let searchTimeout
+let latestSearch = 0
 
-console.log(image)
+globalSearch.addEventListener("input", () => {
+    const searchedTitle = globalSearch.value.trim()
+
+    clearTimeout(searchTimeout)
+
+    if (searchedTitle.length < 3) {
+        searchResults.innerHTML = ""
+        searchResults.classList.add("hidden")
+        return
+    }
+
+    searchTimeout = setTimeout(async () => {
+
+        const currentSearch = ++latestSearch
+
+        try {
+            searchResults.innerHTML = `
+            <p class="p-4 text-sm text-text-muted">Searching...</p>`
+
+            searchResults.classList.remove("hidden")
+
+            const data = await searchByTitle(searchedTitle)
+
+            if (currentSearch !== latestSearch) return
+
+            const results = data.title_results || []
+
+            if (results.length === 0) {
+                searchResults.innerHTML = `
+                    <p class="p-4 text-sm text-text-muted">No titles found.</p>`
+                return
+            }
+
+            // Render results
+            searchResults.innerHTML = ""
+
+            results.forEach((result) => {
+
+                const titleName = result.name || result.title || "Unknown title"
+                const posterURL = result.image_url || result.poster || ""
+
+                // Result button
+                const resultButton = document.createElement("button")
+
+                resultButton.className = ` group flex w-full items-center gap-4 rounded-xl p-3 text-left transition-all duration-200 hover:bg-white/5 hover:ring-1 hover:ring-primary/40 active:scale-[0.99]`
+
+                // Movie / TV icon
+                const posterWrapper = document.createElement("div")
+
+                posterWrapper.className = `
+                flex h-[52px] w-[52px] shrink-0 items-center justify-center
+                rounded-xl border border-primary/20 bg-primary/10
+                text-primary-light transition-colors duration-200
+                group-hover:bg-primary/20`
+
+                posterWrapper.innerHTML = `
+                <svg
+                    class="h-6 w-6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    viewBox="0 0 24 24"
+                >
+                    <rect x="3" y="4" width="18" height="16" rx="2"/>
+                    <path d="M7 4v4m0 8v4M17 4v4m0 8v4M3 8h18M3 16h18"/>
+                </svg>`
+
+                // Title and metadata
+                const titleInfo = document.createElement("div")
+                titleInfo.className = "flex min-w-0 flex-1 flex-col gap-2"
+
+                const title = document.createElement("span")
+                title.className = `truncate text-sm font-bold text-text-primary transition-colors group-hover:text-primary-light`
+                title.textContent = titleName
+
+                const metadata = document.createElement("div")
+                metadata.className = "flex flex-wrap items-center gap-2"
+
+                const year = document.createElement("span")
+                year.className = "text-xs text-text-muted"
+                year.textContent = result.year || "Unknown year"
+
+                const separator = document.createElement("span")
+                separator.className = "text-xs text-text-muted"
+                separator.textContent = "•"
+
+                const type = document.createElement("span")
+                type.className = ` rounded-full bg-primary/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-primary-light`
+                type.textContent = (result.type || "Title").replaceAll("_", " ")
+
+                metadata.append(year, separator, type)
+                titleInfo.append(title, metadata)
+
+                // Arrow icon
+                const arrow = document.createElement("span")
+                arrow.innerHTML = `
+                    <svg class="h-5 w-5 text-text-muted transition-all
+                                group-hover:translate-x-1 group-hover:text-primary-light"
+                         fill="none" stroke="currentColor" stroke-width="2"
+                         viewBox="0 0 24 24">
+                        <path stroke-linecap="round"
+                              stroke-linejoin="round"
+                              d="M5 12h14m-7-7 7 7-7 7"/>
+                    </svg>`
+
+                resultButton.append(posterWrapper, titleInfo, arrow)
+
+                // Open selected title
+                resultButton.addEventListener("click", async () => {
+                    try {
+                        searchResults.classList.add("hidden")
+                        globalSearch.value = titleName
+
+                        staticTitle = null
+                        finalResult = await dynamicTitles(titleName, result.id)
+
+                        detailPanel.classList.remove("hidden")
+                        render()
+
+                    } catch (error) {
+                        console.error("Unable to load title:", error)
+                    }
+                })
+
+                searchResults.append(resultButton)
+            })
+
+
+        } catch (error) {
+            if (currentSearch !== latestSearch) return
+
+            console.error("Search failed:", error)
+
+            searchResults.innerHTML = `
+                <p class="p-4 text-sm text-red-400">Something went wrong. Please try again.</p>`
+        }
+
+    }, 1000)
+})
