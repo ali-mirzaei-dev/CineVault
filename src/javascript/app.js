@@ -376,9 +376,7 @@ function render() {
         )
 
         if (alreadyAdded) {
-            addToWatchlistBtn.innerHTML = `
-            <i class="icon"></i>
-            Already in Watchlist`
+            showToast("This title is already in your watchlist.", "info")
             return
         }
 
@@ -388,17 +386,12 @@ function render() {
 
         renderWatchlist()
 
+        showToast("Added to your watchlist!", "success")
+
         addToWatchlistBtn.innerHTML = `
-        <i class="icon"></i>
+        <i class="icon"></i>
         Added to Watchlist`
     })
-
-
-
-
-
-
-
 
     detailPanel.appendChild(panel)
 
@@ -673,6 +666,8 @@ function renderWatchlist() {
             localStorage.setItem("watchlist", JSON.stringify(updatedWatchlist))
 
             renderWatchlist()
+
+            showToast("Removed from your watchlist.", "success")
         })
 
         watchlistPlaceholder.append(card)
@@ -680,3 +675,39 @@ function renderWatchlist() {
 }
 
 renderWatchlist()
+
+const toastContainer = document.getElementById("toastContainer")
+
+function showToast(message, type = "success") {
+
+    const toast = document.createElement("div")
+
+    const icons = {
+        success: "",
+        error: "",
+        info: ""
+    }
+
+    const colors = {
+        success: "border-green-500/30 bg-green-500/10 text-green-400",
+        error: "border-red-500/30 bg-red-500/10 text-red-400",
+        info: "border-primary/30 bg-primary/10 text-primary-light"
+    }
+
+    toast.className = ` flex items-center gap-3 min-w-[280px] max-w-sm rounded-xl border px-4 py-3 shadow-xl backdrop-blur-xl animate-toast-in ${colors[type] || colors.success}`
+
+    toast.innerHTML = `
+        <i class="icon text-lg">${icons[type] || icons.success}</i>
+        <span class="text-sm font-medium text-text-primary">${message}</span>`
+
+    toastContainer.append(toast)
+
+    setTimeout(() => {
+        toast.classList.add("animate-toast-out")
+
+        toast.addEventListener("animationend", () => {
+            toast.remove()
+        }, { once: true })
+
+    }, 3000)
+}
