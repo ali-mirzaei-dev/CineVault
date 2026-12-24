@@ -61,7 +61,55 @@ async function getData(url, options = {}) {
 
 }
 
-// const baseURL = "https://cinescope-api-proxy.soheil-mirzaei1379.workers.dev/"
+const baseURL = "https://cinescope-api-proxy.soheil-mirzaei1379.workers.dev/"
+
+const imageProxyURL = "https://cinescope-image-proxy.soheil-mirzaei1379.workers.dev"
+
+function getProxiedImage(imageUrl) {
+    if (!imageUrl) return ""
+
+    return imageUrl.replace(
+        "https://image.tmdb.org/t/p",
+        imageProxyURL
+    )
+}
+
+
+async function getCelebrityImage(name) {
+
+    const params = new URLSearchParams({
+        action: "query",
+        generator: "search",
+        gsrsearch: `${name} filetype:bitmap`,
+        gsrnamespace: "6",
+        gsrlimit: "5",
+        prop: "imageinfo",
+        iiprop: "url",
+        iiurlwidth: "185",
+        format: "json",
+        origin: "*"
+    })
+
+    const url = `https://commons.wikimedia.org/w/api.php?${params}`
+
+    const response = await fetch(url, {
+        headers: {
+            "Api-User-Agent": "CineScope/1.0 (movie discovery portfolio)"
+        }
+    })
+
+    if (!response.ok) {
+        throw new Error(`Wikimedia Error: ${response.status}`)
+    }
+
+    const data = await response.json()
+
+    const images = Object.values(data.query?.pages || {})
+
+    if (!images.length) return ""
+
+    return images[0].imageinfo?.[0]?.thumburl || ""
+}
 
 async function searchByTitle(title) {
 
@@ -92,7 +140,7 @@ async function getCast(titleID) {
 
 }
 
-
+let finalResult
 async function dynamicTitles(name, id = "") {
 
     // ------- Fetching the ID of the movie
@@ -107,9 +155,16 @@ async function dynamicTitles(name, id = "") {
     // ------- Fetching the details of the movie
     const titleDetail = await getDetailByID(id)
     const cast = await getCast(id)
-    const topCasts = cast.filter(val => val.type === "Cast").slice(0, 5)
 
-    const finalResult = {
+    const topCasts = await Promise.all(
+        cast.filter(person => person.type === "Cast").slice(0, 5).map(async person => ({
+            ...person,
+            image: await getCelebrityImage(person.full_name)
+        }))
+    )
+
+
+    finalResult = {
         // Basic information
         id: titleDetail.id,
         title: titleDetail.title,
@@ -120,9 +175,9 @@ async function dynamicTitles(name, id = "") {
         endYear: titleDetail.end_year,
 
         // Images
-        poster: titleDetail.poster,
-        posterLarge: titleDetail.posterLarge,
-        backdrop: titleDetail.backdrop,
+        poster: getProxiedImage(titleDetail.poster),
+        posterLarge: getProxiedImage(titleDetail.posterLarge),
+        backdrop: getProxiedImage(titleDetail.backdrop),
 
         // Ratings
         userRating: titleDetail.user_rating,
@@ -155,29 +210,15 @@ async function dynamicTitles(name, id = "") {
     return finalResult
 }
 
-
-
-// const first = await dynamicTitles("Oppenheimer")
-
-// console.log(first)
-
-// const oppenheimer = titles.find(title => title.title === 'The Last of Us')
-
-// console.log(oppenheimer)
-// console.log(oppenheimer.poster)
-
-
 const heroSlides = document.querySelectorAll(".swiper-slide button")
 const detailPanel = document.getElementById("detailPanel")
 let staticTitle
-heroSlides.forEach((val) => {
 
+heroSlides.forEach((val) => {
 
     val.addEventListener("click", function (e) {
         const id = +e.target.getAttribute("data-titleId")
-
         detailPanel.classList.remove("hidden")
-
         staticTitle = titles.find(item => item.id === id)
         render()
     })
@@ -185,25 +226,20 @@ heroSlides.forEach((val) => {
 })
 
 const trendingCards = document.querySelectorAll('#trendingParent>div')
-
 trendingCards.forEach((val) => {
     val.addEventListener("click", function (e) {
         const id = +e.currentTarget.getAttribute("data-titleId")
         detailPanel.classList.remove("hidden")
-
         staticTitle = titles.find(item => item.id === id)
         render()
     })
 })
 
 const oppen = document.querySelectorAll('.oppen')
-
 oppen.forEach((val) => {
     val.addEventListener("click", function (e) {
-
         const id = +e.target.closest("section").getAttribute("data-titleId")
         detailPanel.classList.remove("hidden")
-        
         staticTitle = titles.find(item => item.id === id)
         render()
     })
@@ -283,44 +319,27 @@ function render() {
                 <div class="mt-8">
                     <h3 class="mb-4 text-xl font-semibold text-text-primary">Top Cast</h3>
 
-                    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+                 
+                <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
 
-                        <!-- Cast Member 1 -->
+                    ${titleToRender.cast.map(person => `
                         <div class="flex flex-col gap-2">
-                            <img src="${titleToRender.cast[0].image}" alt="Cillian Murphy" class="aspect-square w-full rounded-xl object-cover">
-                            <span class="text-sm font-semibold text-text-primary">${titleToRender.cast[0].full_name}</span>
-                            <span class="text-xs text-text-muted">${titleToRender.cast[0].role}</span>
+                            <img
+                                src="${person.image || 'src/assets/images/default-avatar.webp'}"
+                                alt="${person.full_name}"
+                                class="aspect-square w-full rounded-xl object-cover"
+                            >
+                            <span class="text-sm font-semibold text-text-primary">
+                                ${person.full_name}
+                            </span>
+                            <span class="text-xs text-text-muted">
+                                ${person.role}
+                            </span>
                         </div>
+                    `).join("")}
+                    
+                </div>
 
-                        <!-- Cast Member 2 -->
-                        <div class="flex flex-col gap-2">
-                            <img src="${titleToRender.cast[1].image}" alt="Emily Blunt" class="aspect-square w-full rounded-xl object-cover">
-                            <span class="text-sm font-semibold text-text-primary">${titleToRender.cast[1].full_name}</span>
-                            <span class="text-xs text-text-muted">${titleToRender.cast[1].role}</span>
-                        </div>
-
-                        <!-- Cast Member 3 -->
-                        <div class="flex flex-col gap-2">
-                            <img src="${titleToRender.cast[2].image}" alt="Matt Damon" class="aspect-square w-full rounded-xl object-cover">
-                            <span class="text-sm font-semibold text-text-primary">${titleToRender.cast[2].full_name}</span>
-                            <span class="text-xs text-text-muted">${titleToRender.cast[2].role}</span>
-                        </div>
-
-                        <!-- Cast Member 4 -->
-                        <div class="flex flex-col gap-2">
-                            <img src="${titleToRender.cast[3].image}" alt="Robert Downey Jr." class="aspect-square w-full rounded-xl object-cover">
-                            <span class="text-sm font-semibold text-text-primary">${titleToRender.cast[3].full_name}</span>
-                            <span class="text-xs text-text-muted">${titleToRender.cast[3].role}</span>
-                        </div>
-
-                        <!-- Cast Member 5 -->
-                        <div class="flex flex-col gap-2">
-                            <img src="${titleToRender.cast[4].image}" alt="Florence Pugh" class="aspect-square w-full rounded-xl object-cover">
-                            <span class="text-sm font-semibold text-text-primary">${titleToRender.cast[4].full_name}</span>
-                            <span class="text-xs text-text-muted">${titleToRender.cast[4].role}</span>
-                        </div>
-
-                    </div>
                 </div>
 
                 <!-- Actions -->
@@ -362,3 +381,17 @@ function render() {
 
 
 }
+
+
+const watchlist = document.getElementById('watchlist')
+watchlist.addEventListener("click", async () => {
+
+    const first = await dynamicTitles("gone girl")
+    detailPanel.classList.remove("hidden")
+    render()
+})
+
+
+const image = await getCelebrityImage("Aaron Paul")
+
+console.log(image)
