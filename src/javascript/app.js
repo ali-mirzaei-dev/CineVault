@@ -63,8 +63,9 @@ async function getData(url, options = {}) {
 
 const baseURL = "https://cinescope-api-proxy.soheil-mirzaei1379.workers.dev/"
 
-const imageProxyURL = "https://cinescope-image-proxy.soheil-mirzaei1379.workers.dev"
 
+// ------- Fetching the image via proxy ------- //
+const imageProxyURL = "https://cinescope-image-proxy.soheil-mirzaei1379.workers.dev"
 function getProxiedImage(imageUrl) {
     if (!imageUrl) return ""
 
@@ -74,7 +75,7 @@ function getProxiedImage(imageUrl) {
     )
 }
 
-
+// ------- Fetching celebrity images ------- //
 async function getCelebrityImage(name) {
 
     const params = new URLSearchParams({
@@ -111,6 +112,7 @@ async function getCelebrityImage(name) {
     return images[0].imageinfo?.[0]?.thumburl || ""
 }
 
+// ------- Search movies by title ------- //
 async function searchByTitle(title) {
 
     const params = new URLSearchParams({
@@ -124,6 +126,7 @@ async function searchByTitle(title) {
     return getData(url)
 }
 
+// ------- Fetching movies details ------- //
 async function getDetailByID(titleID) {
 
     const url = `${baseURL}title/${titleID}/details/`
@@ -132,6 +135,7 @@ async function getDetailByID(titleID) {
 
 }
 
+// ------- Fetching casts ------- //
 async function getCast(titleID) {
 
     const url = `${baseURL}title/${titleID}/cast-crew/`
@@ -140,6 +144,7 @@ async function getCast(titleID) {
 
 }
 
+// ------- Dynamic search ------- //
 let finalResult
 async function dynamicTitles(name, id = "") {
 
@@ -210,6 +215,7 @@ async function dynamicTitles(name, id = "") {
     return finalResult
 }
 
+// ------- Rendering static titles ------- //
 const heroSlides = document.querySelectorAll(".swiper-slide button")
 const detailPanel = document.getElementById("detailPanel")
 let staticTitle
@@ -350,7 +356,7 @@ function render() {
                         Watch Trailer
                     </a>
 
-                    <button class="flex items-center justify-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold text-text-primary transition-colors hover:border-primary hover:bg-primary/10">
+                    <button data-title-id-render="${titleToRender.id}" class="flex items-center justify-center gap-2 rounded-full border border-border px-6 py-3 text-sm font-semibold text-text-primary transition-colors hover:border-primary hover:bg-primary/10">
                         <i class="icon"></i>
                         Add to Watchlist
                     </button>
@@ -358,6 +364,40 @@ function render() {
                 </div>
 
             </div>`
+
+    const addToWatchlistBtn = panel.querySelector("[data-title-id-render]")
+
+    addToWatchlistBtn.addEventListener("click", () => {
+
+        const watchlist = JSON.parse(localStorage.getItem("watchlist")) || []
+
+        const alreadyAdded = watchlist.some(
+            item => item.id === titleToRender.id
+        )
+
+        if (alreadyAdded) {
+            addToWatchlistBtn.innerHTML = `
+            <i class="icon"></i>
+            Already in Watchlist`
+            return
+        }
+
+        watchlist.push(titleToRender)
+
+        localStorage.setItem("watchlist", JSON.stringify(watchlist))
+
+        renderWatchlist()
+
+        addToWatchlistBtn.innerHTML = `
+        <i class="icon"></i>
+        Added to Watchlist`
+    })
+
+
+
+
+
+
 
 
     detailPanel.appendChild(panel)
@@ -382,17 +422,9 @@ function render() {
 
 }
 
-const watchlist = document.getElementById('watchlist')
-watchlist.addEventListener("click", async () => {
-
-    const first = await dynamicTitles("The Illusionist")
-    detailPanel.classList.remove("hidden")
-    render()
-})
-
+// ------- Search Engine ------- //
 const globalSearch = document.getElementById('globalSearch')
 const searchResults = document.getElementById('searchResults')
-
 let searchTimeout
 let latestSearch = 0
 
@@ -535,3 +567,116 @@ globalSearch.addEventListener("input", () => {
 
     }, 1000)
 })
+
+// ------- WatchList ------- //
+
+const watchlistPlaceholder = document.getElementById('watchlistPlaceholder')
+const watchlistEmptyState = document.getElementById('watchlistEmptyState')
+
+function renderWatchlist() {
+
+    const watchlist = JSON.parse(localStorage.getItem("watchlist")) || []
+
+    watchlistPlaceholder.innerHTML = ""
+
+    // Empty state
+    if (watchlist.length === 0) {
+        watchlistEmptyState.classList.remove("hidden")
+        return
+    }
+
+    watchlistEmptyState.classList.add("hidden")
+
+    // Render each title
+    watchlist.forEach((title) => {
+
+        const card = document.createElement("div")
+
+        card.className = `
+            group relative overflow-hidden rounded-xl border
+            border-border bg-card transition-all duration-300
+            hover:-translate-y-1 hover:border-primary/60
+            hover:shadow-lg hover:shadow-primary/10
+        `
+
+        card.innerHTML = `
+            <!-- Poster -->
+            <div class="relative aspect-2/3 overflow-hidden">
+
+                <img
+                    src="${title.poster || 'src/assets/images/default-poster.webp'}"
+                    alt="${title.title} poster"
+                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                >
+
+                <!-- Remove button -->
+                <button
+                    class="remove-watchlist absolute right-2 top-2 flex size-8 items-center justify-center rounded-full bg-black/70 text-white opacity-0 transition-all duration-300 hover:bg-red-500 group-hover:opacity-100"
+                    title="Remove from watchlist"
+                    data-id="${title.id}"
+                >
+                    <i class="icon"></i>
+                </button>
+
+                <!-- Rating -->
+                ${title.userRating ? `
+                    <div class="absolute bottom-2 left-2 flex items-center gap-1 text-sm font-semibold text-white">
+                        <i class="icon text-yellow-400"></i>
+                        ${title.userRating}
+                    </div>
+                ` : ""}
+
+                <!-- Gradient -->
+                <div class="pointer-events-none absolute inset-0 bg-linear-to-t from-black/60 to-transparent"></div>
+            </div>
+
+            <!-- Details -->
+            <div class="p-3">
+                <h5 class="truncate font-semibold text-text-primary">
+                    ${title.title}
+                </h5>
+
+                <span class="text-xs text-text-muted">
+                    ${title.year || "Unknown year"} · ${(title.genres || []).slice(0, 2).join(", ")}
+                </span>
+            </div>
+        `
+
+        // Open detail panel when clicking the card
+        card.addEventListener("click", async (e) => {
+
+            if (e.target.closest(".remove-watchlist")) return
+
+            try {
+                staticTitle = null
+                finalResult = await dynamicTitles(title.title, title.id)
+
+                detailPanel.classList.remove("hidden")
+                render()
+
+            } catch (error) {
+                console.error("Unable to load title:", error)
+            }
+        })
+
+        // Remove title
+        card.querySelector(".remove-watchlist").addEventListener("click", (e) => {
+
+            e.stopPropagation()
+
+            const id = Number(e.currentTarget.dataset.id)
+
+            const updatedWatchlist = watchlist.filter(
+                item => item.id !== id
+            )
+
+            localStorage.setItem("watchlist", JSON.stringify(updatedWatchlist))
+
+            renderWatchlist()
+        })
+
+        watchlistPlaceholder.append(card)
+    })
+}
+
+renderWatchlist()
