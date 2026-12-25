@@ -608,29 +608,18 @@ function renderWatchlist() {
 
         const card = document.createElement("div")
 
-        card.className = `
-            group relative overflow-hidden rounded-xl border
-            border-border bg-card transition-all duration-300
-            hover:-translate-y-1 hover:border-primary/60
-            hover:shadow-lg hover:shadow-primary/10
-        `
+        card.className = "group relative overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/60 hover:shadow-lg hover:shadow-primary/10"
 
         card.innerHTML = `
-            <!-- Poster -->
-            <div class="relative aspect-2/3 overflow-hidden">
 
-                <img
-                    src="${title.poster || 'src/assets/images/default-poster.webp'}"
-                    alt="${title.title} poster"
-                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-                >
+            <!-- Poster -->
+            <div class="relative cursor-pointer aspect-2/3 overflow-hidden">
+
+                <img src="${title.poster || 'src/assets/images/default-poster.webp'}" alt="${title.title} poster" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110">
 
                 <!-- Remove button -->
-                <button
-                    class="remove-watchlist absolute right-2 top-2 flex size-8 items-center justify-center rounded-full bg-black/70 text-white opacity-0 transition-all duration-300 hover:bg-red-500 group-hover:opacity-100"
-                    title="Remove from watchlist"
-                    data-id="${title.id}"
-                >
+                <button class="remove-watchlist absolute right-2 top-2 flex size-8 items-center justify-center rounded-full bg-black/70 text-white opacity-0 transition-all duration-300 hover:bg-red-500 group-hover:opacity-100" title="Remove from watchlist"
+                data-id="${title.id}">
                     <i class="icon"></i>
                 </button>
 
@@ -648,9 +637,7 @@ function renderWatchlist() {
 
             <!-- Details -->
             <div class="p-3">
-                <h5 class="truncate font-semibold text-text-primary">
-                    ${title.title}
-                </h5>
+                <h5 class="truncate font-semibold text-text-primary">${title.title}</h5>
 
                 <span class="text-xs text-text-muted">
                     ${title.year || "Unknown year"} · ${(title.genres || []).slice(0, 2).join(", ")}
