@@ -215,6 +215,17 @@ async function dynamicTitles(name, id = "") {
     return finalResult
 }
 
+function getAssetPath(path) {
+
+    if (!path) return ""
+
+    if (/^(https?:|data:|blob:)/.test(path)) {
+        return path
+    }
+
+    return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`
+}
+
 // ------- Rendering static titles ------- //
 const heroSlides = document.querySelectorAll(".swiper-slide button")
 const detailPanel = document.getElementById("detailPanel")
@@ -274,7 +285,7 @@ function render() {
             <!-- Backdrop -->
             <div class="relative h-64 sm:h-80 lg:h-100 overflow-hidden">
 
-                <img src="${titleToRender.backdrop}" alt="${titleToRender.title} backdrop" class="absolute inset-0 h-full w-full object-cover">
+                <img src="${getAssetPath(titleToRender.backdrop)}" alt="${titleToRender.title} backdrop" class="absolute inset-0 h-full w-full object-cover">
 
                 <div class="absolute inset-0 bg-linear-to-t from-card via-card/40 to-transparent"></div>
 
@@ -324,28 +335,31 @@ function render() {
                 <!-- Cast -->
                 <div class="mt-8">
                     <h3 class="mb-4 text-xl font-semibold text-text-primary">Top Cast</h3>
-
-                 
-                <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-
-                    ${titleToRender.cast.map(person => `
-                        <div class="flex flex-col gap-2">
-                            <img
-                                src="${person.image || 'src/assets/images/default-avatar.webp'}"
-                                alt="${person.full_name}"
-                                class="aspect-square w-full rounded-xl object-cover"
-                            >
-                            <span class="text-sm font-semibold text-text-primary">
-                                ${person.full_name}
-                            </span>
-                            <span class="text-xs text-text-muted">
-                                ${person.role}
-                            </span>
-                        </div>
-                    `).join("")}
-                    
-                </div>
-
+                                    
+                    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+                                    
+                        ${titleToRender.cast.map(person => `
+                            <div class="flex flex-col gap-2">
+                        
+                                <img
+                                    src="${getAssetPath(person.image || 'images/default-avatar.webp')}"
+                                    alt="${person.full_name}"
+                                    class="aspect-square w-full rounded-xl object-cover"
+                                    loading="lazy"
+                                >
+                        
+                                <span class="text-sm font-semibold text-text-primary">
+                                    ${person.full_name}
+                                </span>
+                        
+                                <span class="text-xs text-text-muted">
+                                    ${person.role}
+                                </span>
+                        
+                            </div>
+                        `).join("")}
+                        
+                    </div>
                 </div>
 
                 <!-- Actions -->

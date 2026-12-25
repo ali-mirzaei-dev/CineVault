@@ -7,9 +7,9 @@
         "year": 2008,
         "releaseDate": "2008-01-20",
         "endYear": 2013,
-        "poster": "src/assets/images/staticImages/breakingBad/posterSmall.webp",
-        "posterLarge": "src/assets/images/staticImages/breakingBad/posterLarge.webp",
-        "backdrop": "src/assets/images/staticImages/breakingBad/backDrop.webp",
+        "poster": "images/staticImages/breakingBad/posterSmall.webp",
+        "posterLarge": "images/staticImages/breakingBad/posterLarge.webp",
+        "backdrop": "images/staticImages/breakingBad/backDrop.webp",
         "userRating": 9.3,
         "criticScore": 92,
         "usRating": "TV-MA",
@@ -66,7 +66,7 @@
                 "role": "Jesse Pinkman",
                 "episode_count": 62,
                 "order": 1,
-                "image": "src/assets/images/staticImages/breakingBad/Aaron Paul.jpg"
+                "image": "images/staticImages/breakingBad/Aaron Paul.jpg"
             },
             {
                 "person_id": 7121011,
@@ -75,7 +75,7 @@
                 "role": "Walter White",
                 "episode_count": 62,
                 "order": 1,
-                "image": "src/assets/images/staticImages/breakingBad/Bryan Cranston.jpg"
+                "image": "images/staticImages/breakingBad/Bryan Cranston.jpg"
             },
             {
                 "person_id": 753166,
@@ -84,7 +84,7 @@
                 "role": "Skyler White",
                 "episode_count": 62,
                 "order": 2,
-                "image": "src/assets/images/staticImages/breakingBad/Anna Gunn.jpg"
+                "image": "images/staticImages/breakingBad/Anna Gunn.jpg"
             },
             {
                 "person_id": 72763525,
@@ -93,7 +93,7 @@
                 "role": "Walter White Jr.",
                 "episode_count": 62,
                 "order": 3,
-                "image": "src/assets/images/staticImages/breakingBad/RJ Mitte.jpg"
+                "image": "images/staticImages/breakingBad/RJ Mitte.jpg"
             },
             {
                 "person_id": 7212336,
@@ -102,7 +102,7 @@
                 "role": "Hank Schrader",
                 "episode_count": 62,
                 "order": 4,
-                "image": "src/assets/images/staticImages/breakingBad/Dean Norris.jpg"
+                "image": "images/staticImages/breakingBad/Dean Norris.jpg"
             }
         ]
     },
@@ -114,9 +114,9 @@
         "year": 2024,
         "releaseDate": "2024-02-27",
         "endYear": null,
-        "poster": "src/assets/images/staticImages/dune2/posterSmall.webp",
-        "posterLarge": "src/assets/images/staticImages/dune2/posterLarge.webp",
-        "backdrop": "src/assets/images/staticImages/dune2/backDrop.webp",
+        "poster": "images/staticImages/dune2/posterSmall.webp",
+        "posterLarge": "images/staticImages/dune2/posterLarge.webp",
+        "backdrop": "images/staticImages/dune2/backDrop.webp",
         "userRating": 8.5,
         "criticScore": 86,
         "usRating": "PG-13",
@@ -188,7 +188,7 @@
                 "role": "Paul Atreides",
                 "episode_count": 0,
                 "order": 1,
-                "image": "src/assets/images/staticImages/dune2/Timothée Chalamet.jpg"
+                "image": "images/staticImages/dune2/Timothée Chalamet.jpg"
             },
             {
                 "person_id": 73996079,
@@ -197,7 +197,7 @@
                 "role": "Chani",
                 "episode_count": 0,
                 "order": 1,
-                "image": "src/assets/images/staticImages/dune2/Zendaya.jpg"
+                "image": "images/staticImages/dune2/Zendaya.jpg"
             },
             {
                 "person_id": 7785380,
@@ -206,7 +206,7 @@
                 "role": "Jessica",
                 "episode_count": 0,
                 "order": 2,
-                "image": "src/assets/images/staticImages/dune2/Rebecca Ferguson.jpg"
+                "image": "images/staticImages/dune2/Rebecca Ferguson.jpg"
             },
             {
                 "person_id": 7424293,
@@ -215,7 +215,7 @@
                 "role": "Stilgar",
                 "episode_count": 0,
                 "order": 3,
-                "image": "src/assets/images/staticImages/dune2/Javier Bardem.jpg"
+                "image": "images/staticImages/dune2/Javier Bardem.jpg"
             },
             {
                 "person_id": 7487681,
@@ -224,7 +224,7 @@
                 "role": "Gurney Halleck",
                 "episode_count": 0,
                 "order": 4,
-                "image": "src/assets/images/staticImages/dune2/Josh Brolin.jpg"
+                "image": "images/staticImages/dune2/Josh Brolin.jpg"
             }
         ]
     },
@@ -236,9 +236,9 @@
         "year": 2026,
         "releaseDate": "2026-12-15",
         "endYear": null,
-        "poster": "src/assets/images/staticImages/dune3/posterSmall.webp",
-        "posterLarge": "src/assets/images/staticImages/dune3/posterLarge.webp",
-        "backdrop": "src/assets/images/staticImages/dune3/backDrop.webp",
+        "poster": "images/staticImages/dune3/posterSmall.webp",
+        "posterLarge": "images/staticImages/dune3/posterLarge.webp",
+        "backdrop": "images/staticImages/dune3/backDrop.webp",
         "userRating": 8,
         "criticScore": 71,
         "usRating": "PG-13",
@@ -304,7 +304,7 @@
                 "role": "Paul Atreides",
                 "episode_count": 0,
                 "order": 1,
-                "image": "src/assets/images/staticImages/dune2/Timothée Chalamet.jpg"
+                "image": "images/staticImages/dune2/Timothée Chalamet.jpg"
             },
             {
                 "person_id": 73996079,
@@ -313,7 +313,7 @@
                 "role": "Chani",
                 "episode_count": 0,
                 "order": 1,
-                "image": "src/assets/images/staticImages/dune2/Zendaya.jpg"
+                "image": "images/staticImages/dune2/Zendaya.jpg"
             },
             {
                 "person_id": 7423373,
@@ -322,7 +322,7 @@
                 "role": "Hayt / Duncan Idaho",
                 "episode_count": 0,
                 "order": 2,
-                "image": "src/assets/images/staticImages/dune3/Jason Momoa.jpg"
+                "image": "images/staticImages/dune3/Jason Momoa.jpg"
             },
             {
                 "person_id": 75307531,
@@ -331,7 +331,7 @@
                 "role": "Empress Irulan",
                 "episode_count": 0,
                 "order": 3,
-                "image": "src/assets/images/staticImages/dune3/Florence Pugh.jpg"
+                "image": "images/staticImages/dune3/Florence Pugh.jpg"
             },
             {
                 "person_id": 75077328,
@@ -340,7 +340,7 @@
                 "role": "Alia Atreides",
                 "episode_count": 0,
                 "order": 4,
-                "image": "src/assets/images/staticImages/dune3/Anya Taylor-Joy.jpg"
+                "image": "images/staticImages/dune3/Anya Taylor-Joy.jpg"
             }
         ]
     },
@@ -352,9 +352,9 @@
         "year": 2016,
         "releaseDate": "2016-07-15",
         "endYear": 2025,
-        "poster": "src/assets/images/staticImages/strangerThings/posterSmall.webp",
-        "posterLarge": "src/assets/images/staticImages/strangerThings/posterLarge.webp",
-        "backdrop": "src/assets/images/staticImages/strangerThings/backDrop.webp",
+        "poster": "images/staticImages/strangerThings/posterSmall.webp",
+        "posterLarge": "images/staticImages/strangerThings/posterLarge.webp",
+        "backdrop": "images/staticImages/strangerThings/backDrop.webp",
         "userRating": 8.4,
         "criticScore": 82,
         "usRating": "TV-14",
@@ -422,7 +422,7 @@
                 "role": "Joyce Byers",
                 "episode_count": 42,
                 "order": 1,
-                "image": "src/assets/images/staticImages/strangerThings/Winona Ryder.jpg"
+                "image": "images/staticImages/strangerThings/Winona Ryder.jpg"
             },
             {
                 "person_id": 71211312,
@@ -431,7 +431,7 @@
                 "role": "Jim Hopper",
                 "episode_count": 42,
                 "order": 1,
-                "image": "src/assets/images/staticImages/strangerThings/David Harbour.jpg"
+                "image": "images/staticImages/strangerThings/David Harbour.jpg"
             },
             {
                 "person_id": 75306269,
@@ -440,7 +440,7 @@
                 "role": "Mike Wheeler",
                 "episode_count": 42,
                 "order": 3,
-                "image": "src/assets/images/staticImages/strangerThings/Finn Wolfhard.jpg"
+                "image": "images/staticImages/strangerThings/Finn Wolfhard.jpg"
             },
             {
                 "person_id": 75678296,
@@ -449,7 +449,7 @@
                 "role": "Eleven",
                 "episode_count": 17,
                 "order": 3,
-                "image": "src/assets/images/staticImages/strangerThings/Millie Bobby Brown.jpg"
+                "image": "images/staticImages/strangerThings/Millie Bobby Brown.jpg"
             },
             {
                 "person_id": 76325568,
@@ -458,7 +458,7 @@
                 "role": "Dustin Henderson",
                 "episode_count": 42,
                 "order": 4,
-                "image": "src/assets/images/staticImages/strangerThings/Gaten Matarazzo.jpg"
+                "image": "images/staticImages/strangerThings/Gaten Matarazzo.jpg"
             }
         ]
     },
@@ -470,9 +470,9 @@
         "year": 2023,
         "releaseDate": "2023-01-15",
         "endYear": null,
-        "poster": "src/assets/images/staticImages/theLastOfUs/posterSmall.webp",
-        "posterLarge": "src/assets/images/staticImages/theLastOfUs/posterLarge.webp",
-        "backdrop": "src/assets/images/staticImages/theLastOfUs/backDrop.webp",
+        "poster": "images/staticImages/theLastOfUs/posterSmall.webp",
+        "posterLarge": "images/staticImages/theLastOfUs/posterLarge.webp",
+        "backdrop": "images/staticImages/theLastOfUs/backDrop.webp",
         "userRating": 8.2,
         "criticScore": 89,
         "usRating": "TV-MA",
@@ -534,7 +534,7 @@
                 "role": "Ellie Williams",
                 "episode_count": 16,
                 "order": 1,
-                "image": "src/assets/images/staticImages/theLastOfUs/Bella Ramsey.jpg"
+                "image": "images/staticImages/theLastOfUs/Bella Ramsey.jpg"
             },
             {
                 "person_id": 71307939,
@@ -543,7 +543,7 @@
                 "role": "Tommy Miller",
                 "episode_count": 9,
                 "order": 2,
-                "image": "src/assets/images/staticImages/theLastOfUs/Gabriel Luna.jpg"
+                "image": "images/staticImages/theLastOfUs/Gabriel Luna.jpg"
             },
             {
                 "person_id": 74381112,
@@ -552,7 +552,7 @@
                 "role": "Dina",
                 "episode_count": 7,
                 "order": 3,
-                "image": "src/assets/images/staticImages/theLastOfUs/Isabela Merced.jpg"
+                "image": "images/staticImages/theLastOfUs/Isabela Merced.jpg"
             },
             {
                 "person_id": 79801854,
@@ -561,7 +561,7 @@
                 "role": "Jesse",
                 "episode_count": 7,
                 "order": 4,
-                "image": "src/assets/images/staticImages/theLastOfUs/Young Mazino.jpg"
+                "image": "images/staticImages/theLastOfUs/Young Mazino.jpg"
             },
             {
                 "person_id": 7748420,
@@ -570,7 +570,7 @@
                 "role": "Joel Miller",
                 "episode_count": 1,
                 "order": 164,
-                "image": "src/assets/images/staticImages/theLastOfUs/Pedro Pascal.jpg"
+                "image": "images/staticImages/theLastOfUs/Pedro Pascal.jpg"
             }
         ]
     },
@@ -582,9 +582,9 @@
         "year": 2026,
         "releaseDate": "2026-12-16",
         "endYear": null,
-        "poster": "src/assets/images/staticImages/avengersDommsDays/posterSmall.webp",
-        "posterLarge": "src/assets/images/staticImages/avengersDommsDays/posterLarge.webp",
-        "backdrop": "src/assets/images/staticImages/avengersDommsDays/backDrop.webp",
+        "poster": "images/staticImages/avengersDommsDays/posterSmall.webp",
+        "posterLarge": "images/staticImages/avengersDommsDays/posterLarge.webp",
+        "backdrop": "images/staticImages/avengersDommsDays/backDrop.webp",
         "userRating": 7,
         "criticScore": 39,
         "usRating": "PG-13",
@@ -643,7 +643,7 @@
                 "role": "Steve Rogers",
                 "episode_count": 0,
                 "order": 1,
-                "image": "src/assets/images/staticImages/avengersDommsDays/Chris Evans.jpg"
+                "image": "images/staticImages/avengersDommsDays/Chris Evans.jpg"
             },
             {
                 "person_id": 7807383,
@@ -652,7 +652,7 @@
                 "role": "Victor von Doom",
                 "episode_count": 0,
                 "order": 1,
-                "image": "src/assets/images/staticImages/avengersDommsDays/Robert Downey Jr..jpg"
+                "image": "images/staticImages/avengersDommsDays/Robert Downey Jr..jpg"
             },
             {
                 "person_id": 71158044,
@@ -661,7 +661,7 @@
                 "role": "Thor",
                 "episode_count": 0,
                 "order": 2,
-                "image": "src/assets/images/staticImages/avengersDommsDays/Chris Hemsworth.jpg"
+                "image": "images/staticImages/avengersDommsDays/Chris Hemsworth.jpg"
             },
             {
                 "person_id": 7748420,
@@ -670,7 +670,7 @@
                 "role": "Reed Richards / Mr. Fantastic",
                 "episode_count": 0,
                 "order": 3,
-                "image": "src/assets/images/staticImages/avengersDommsDays/Pedro Pascal.jpg"
+                "image": "images/staticImages/avengersDommsDays/Pedro Pascal.jpg"
             },
             {
                 "person_id": 7743565,
@@ -679,7 +679,7 @@
                 "role": "Scott Lang / Ant-Man",
                 "episode_count": 0,
                 "order": 4,
-                "image": "src/assets/images/staticImages/avengersDommsDays/Paul Rudd.jpg"
+                "image": "images/staticImages/avengersDommsDays/Paul Rudd.jpg"
             }
         ]
     },
@@ -691,9 +691,9 @@
         "year": 2026,
         "releaseDate": "2026-11-18",
         "endYear": null,
-        "poster": "src/assets/images/staticImages/hungerGames/posterSmall.webp",
-        "posterLarge": "src/assets/images/staticImages/hungerGames/posterLarge.webp",
-        "backdrop": "src/assets/images/staticImages/hungerGames/backDrop.webp",
+        "poster": "images/staticImages/hungerGames/posterSmall.webp",
+        "posterLarge": "images/staticImages/hungerGames/posterLarge.webp",
+        "backdrop": "images/staticImages/hungerGames/backDrop.webp",
         "userRating": 7.6,
         "criticScore": 61,
         "usRating": "PG-13",
@@ -763,7 +763,7 @@
                 "role": "Plutarch Heavensbee",
                 "episode_count": 0,
                 "order": 1,
-                "image": "src/assets/images/staticImages/hungerGames/Jesse Plemons.jpg"
+                "image": "images/staticImages/hungerGames/Jesse Plemons.jpg"
             },
             {
                 "person_id": 711208333,
@@ -772,7 +772,7 @@
                 "role": "Haymitch Abernathy",
                 "episode_count": 0,
                 "order": 1,
-                "image": "src/assets/images/staticImages/hungerGames/Joseph Zada.jpg"
+                "image": "images/staticImages/hungerGames/Joseph Zada.jpg"
             },
             {
                 "person_id": 74643738,
@@ -781,7 +781,7 @@
                 "role": "Maysilee Donner / Merrilee Donner",
                 "episode_count": 0,
                 "order": 2,
-                "image": "src/assets/images/staticImages/hungerGames/Mckenna Grace.jpg"
+                "image": "images/staticImages/hungerGames/Mckenna Grace.jpg"
             },
             {
                 "person_id": 7777476,
@@ -790,7 +790,7 @@
                 "role": "President Snow",
                 "episode_count": 0,
                 "order": 3,
-                "image": "src/assets/images/staticImages/hungerGames/Ralph Fiennes.jpg"
+                "image": "images/staticImages/hungerGames/Ralph Fiennes.jpg"
             },
             {
                 "person_id": 7336589,
@@ -799,7 +799,7 @@
                 "role": "Drusilla Sickle",
                 "episode_count": 0,
                 "order": 4,
-                "image": "src/assets/images/staticImages/hungerGames/Glenn Close.jpg"
+                "image": "images/staticImages/hungerGames/Glenn Close.jpg"
             }
         ]
     },
@@ -811,9 +811,9 @@
         "year": 2026,
         "releaseDate": "2026-12-10",
         "endYear": 2026,
-        "poster": "src/assets/images/staticImages/theMurderOfJonbenetRamsey/posterSmall.webp",
-        "posterLarge": "src/assets/images/staticImages/theMurderOfJonbenetRamsey/posterLarge.webp",
-        "backdrop": "src/assets/images/staticImages/theMurderOfJonbenetRamsey/backDrop.webp",
+        "poster": "images/staticImages/theMurderOfJonbenetRamsey/posterSmall.webp",
+        "posterLarge": "images/staticImages/theMurderOfJonbenetRamsey/posterLarge.webp",
+        "backdrop": "images/staticImages/theMurderOfJonbenetRamsey/backDrop.webp",
         "userRating": 6.7,
         "criticScore": 55,
         "usRating": "TV-MA",
@@ -874,7 +874,7 @@
                 "role": "John Ramsey",
                 "episode_count": 6,
                 "order": 1,
-                "image": "src/assets/images/staticImages/theMurderOfJonbenetRamsey/Clive Owen.jpg"
+                "image": "images/staticImages/theMurderOfJonbenetRamsey/Clive Owen.jpg"
             },
             {
                 "person_id": 7654344,
@@ -883,7 +883,7 @@
                 "role": "Patsy Ramsey",
                 "episode_count": 6,
                 "order": 1,
-                "image": "src/assets/images/staticImages/theMurderOfJonbenetRamsey/Melissa McCarthy.jpg"
+                "image": "images/staticImages/theMurderOfJonbenetRamsey/Melissa McCarthy.jpg"
             },
             {
                 "person_id": 710758705,
@@ -892,7 +892,7 @@
                 "role": "JonBenét Ramsey",
                 "episode_count": 6,
                 "order": 2,
-                "image": "src/assets/images/staticImages/theMurderOfJonbenetRamsey/Emily Mitchell.jpg"
+                "image": "images/staticImages/theMurderOfJonbenetRamsey/Emily Mitchell.jpg"
             },
             {
                 "person_id": 71310837,
@@ -901,7 +901,7 @@
                 "role": "Det. Steve Thomas",
                 "episode_count": 6,
                 "order": 3,
-                "image": "src/assets/images/staticImages/theMurderOfJonbenetRamsey/Garrett Hedlund.jpg"
+                "image": "images/staticImages/theMurderOfJonbenetRamsey/Garrett Hedlund.jpg"
             },
             {
                 "person_id": 729821,
@@ -910,7 +910,7 @@
                 "role": "Det. Linda Arndt",
                 "episode_count": 6,
                 "order": 4,
-                "image": "src/assets/images/staticImages/theMurderOfJonbenetRamsey/Alison Pill.jpg"
+                "image": "images/staticImages/theMurderOfJonbenetRamsey/Alison Pill.jpg"
             }
         ]
     },
@@ -922,9 +922,9 @@
         "year": 2026,
         "releaseDate": "2026-12-01",
         "endYear": null,
-        "poster": "src/assets/images/staticImages/trinity/posterSmall.webp",
-        "posterLarge": "src/assets/images/staticImages/trinity/posterLarge.webp",
-        "backdrop": "src/assets/images/staticImages/trinity/backDrop.webp",
+        "poster": "images/staticImages/trinity/posterSmall.webp",
+        "posterLarge": "images/staticImages/trinity/posterLarge.webp",
+        "backdrop": "images/staticImages/trinity/backDrop.webp",
         "userRating": 5,
         "criticScore": 33,
         "usRating": "TV-MA",
@@ -984,7 +984,7 @@
                 "role": "Secretary of Defense Webb Preston",
                 "episode_count": 7,
                 "order": 1,
-                "image": "src/assets/images/staticImages/trinity/Richard Madden.jpg"
+                "image": "images/staticImages/trinity/Richard Madden.jpg"
             },
             {
                 "person_id": 71338160,
@@ -993,7 +993,7 @@
                 "role": "Commander Katherine Decker",
                 "episode_count": 7,
                 "order": 1,
-                "image": "src/assets/images/staticImages/trinity/Gugu Mbatha-Raw.jpg"
+                "image": "images/staticImages/trinity/Gugu Mbatha-Raw.jpg"
             },
             {
                 "person_id": 71388145,
@@ -1002,7 +1002,7 @@
                 "role": "Lt. Cmdr. Tom Reyes",
                 "episode_count": 7,
                 "order": 2,
-                "image": "src/assets/images/staticImages/trinity/J. D. Pardo.jpg"
+                "image": "images/staticImages/trinity/J. D. Pardo.jpg"
             },
             {
                 "person_id": 7607177,
@@ -1011,7 +1011,7 @@
                 "role": "Margaret Vandenburg",
                 "episode_count": 7,
                 "order": 3,
-                "image": "src/assets/images/staticImages/trinity/Marcia Gay Harden.jpg"
+                "image": "images/staticImages/trinity/Marcia Gay Harden.jpg"
             },
             {
                 "person_id": 7813812,
@@ -1020,7 +1020,7 @@
                 "role": "Admiral Griff Tatum",
                 "episode_count": 7,
                 "order": 500,
-                "image": "src/assets/images/staticImages/trinity/Robert Wisdom.jpg"
+                "image": "images/staticImages/trinity/Robert Wisdom.jpg"
             }
         ]
     },
@@ -1032,9 +1032,9 @@
         "year": 2023,
         "releaseDate": "2023-07-19",
         "endYear": null,
-        "poster": "src/assets/images/staticImages/Oppenheimer/posterSmall.webp",
-        "posterLarge": "src/assets/images/staticImages/breakingBad/posterLarge.webp",
-        "backdrop": "src/assets/images/staticImages/Oppenheimer/backDrop.webp",
+        "poster": "images/staticImages/Oppenheimer/posterSmall.webp",
+        "posterLarge": "images/staticImages/breakingBad/posterLarge.webp",
+        "backdrop": "images/staticImages/Oppenheimer/backDrop.webp",
         "userRating": 8.3,
         "criticScore": 92,
         "usRating": "R",
@@ -1107,7 +1107,7 @@
                 "role": "J. Robert Oppenheimer",
                 "episode_count": 0,
                 "order": 1,
-                "image": "src/assets/images/staticImages/Oppenheimer/Cillian_Murphy.jpg"
+                "image": "images/staticImages/Oppenheimer/Cillian_Murphy.jpg"
             },
             {
                 "person_id": 71265190,
@@ -1116,7 +1116,7 @@
                 "role": "Kitty Oppenheimer",
                 "episode_count": 0,
                 "order": 1,
-                "image": "src/assets/images/staticImages/Oppenheimer/emiltBlunt.jpg"
+                "image": "images/staticImages/Oppenheimer/emiltBlunt.jpg"
             },
             {
                 "person_id": 7643489,
@@ -1125,7 +1125,7 @@
                 "role": "Leslie Groves",
                 "episode_count": 0,
                 "order": 2,
-                "image": "src/assets/images/staticImages/Oppenheimer/mattDamon.jpg"
+                "image": "images/staticImages/Oppenheimer/mattDamon.jpg"
             },
             {
                 "person_id": 7807383,
@@ -1134,7 +1134,7 @@
                 "role": "Lewis Strauss",
                 "episode_count": 0,
                 "order": 3,
-                "image": "src/assets/images/staticImages/Oppenheimer/Robert Downey Jr..jpg"
+                "image": "images/staticImages/Oppenheimer/Robert Downey Jr..jpg"
             },
             {
                 "person_id": 75307531,
@@ -1143,7 +1143,7 @@
                 "role": "Jean Tatlock",
                 "episode_count": 0,
                 "order": 4,
-                "image": "src/assets/images/staticImages/Oppenheimer/Florence Pugh.jpg"
+                "image": "images/staticImages/Oppenheimer/Florence Pugh.jpg"
             }
         ]
     }
