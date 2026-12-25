@@ -663,6 +663,8 @@ function renderWatchlist() {
 
             if (e.target.closest(".remove-watchlist")) return
 
+            loading()
+
             try {
                 staticTitle = null
                 finalResult = await dynamicTitles(title.title, title.id)
@@ -672,7 +674,10 @@ function renderWatchlist() {
 
             } catch (error) {
                 console.error("Unable to load title:", error)
+            } finally {
+                clearLoading()
             }
+
         })
 
         // Remove title
