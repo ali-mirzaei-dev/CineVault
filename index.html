@@ -32,15 +32,14 @@
             <nav class="">
                 <ul class="flex *:text-text-primary capitalize gap-7 *:px-3 *:py-1 *:rounded-2xl *:hover:bg-primary-hover *:cursor-pointer *:duration-400">
                     <a href="#" class="activeNav">home</a>
-                    <a href="#genres">genres</a>
-                    <a href="#trending">trending</a>
+                    <a href="#genres">trending</a>
+                    <a href="#fea">featured </a>
                     <a href="#watchlist">watchlist</a>
                 </ul>
             </nav>
 
             <!--==================#1-3 BUTTONS ==================-->
             <div class="lg:flex gap-2 items-center hidden ">
-                <i class="icon text-primary text-2xl hover:text-accent hover:scale-115 duration-300 cursor-pointer"></i>
             </div>
 
 
@@ -194,8 +193,7 @@
                     <input id="globalSearch" type="search" name="q" autocomplete="off" placeholder="Search for movies and TV shows" class="h-12 w-full border border-border text-text-primary bg-surface pl-10 pr-14 text-[16px] text-text rounded-full placeholder:text-text-secondary/80 transition-colors focus:border-primary/60 focus:outline-none focus:ring-2 focus:ring-primary/20 sm:text-sm">
                 </div>
 
-                <div id="searchResults" class="absolute left-0 right-0 top-full z-50 mt-3 hidden max-h-120 overflow-y-auto rounded-2xl border border-white/10 bg-[#111522]/95 p-2 shadow-2xl shadow-black/50 backdrop-blur-xl"></div>
-
+                <div id="searchResults" class="absolute left-5 right-5 top-full z-50 mt-3 hidden max-h-120 overflow-y-auto rounded-2xl border border-white/10 bg-[#111522]/95 p-2 shadow-2xl shadow-black/50 backdrop-blur-xl"></div>
             </section>
 
             <!--==================#2-3 TRENDING NOW ==================-->
@@ -307,7 +305,7 @@
             </section>
 
             <!--==================#2-4 FEATURED MOVIES ==================-->
-            <section data-titleId="1643798" class="w-full px-5 flex flex-wrap mt-10 gap-5">
+            <section id="fea" data-titleId="1643798" class="w-full px-5 flex flex-wrap mt-10 gap-5">
 
                 <!--=======#2-4-1 HEADER =======-->
                 <h4 class="text-text-primary text-2xl flex gap-2.5 items-center capitalize">
@@ -504,8 +502,45 @@
 
     <!--==================#5 TOAST ==================-->
     <!--==================================================-->
-    <div id="toastContainer" class="fixed top-6 right-6 z-[9999] flex flex-col gap-3"></div>
+    <div id="toastContainer" class="fixed top-6 right-6 z-9999 flex flex-col gap-3"></div>
 
+    <!--==================# LOADING CONTAINER ==================-->
+    <!--========================================================-->
+    <!-- Loading Overlay -->
+    <div
+        id="loadingContainer"
+        class="fixed inset-0 z-99999! hidden items-center justify-center bg-background/85 backdrop-blur-xl">
+        <div class="flex flex-col items-center gap-6">
+
+            <!-- Spinner -->
+            <div class="relative flex size-20 items-center justify-center">
+
+                <div class="absolute inset-0 rounded-full border-4 border-primary/20"></div>
+
+                <div class="absolute inset-0 animate-spin rounded-full border-4 border-transparent border-t-primary border-r-primary"></div>
+
+                <i class="icon text-3xl text-primary-light"></i>
+
+            </div>
+
+            <!-- Loading Text -->
+            <div class="text-center">
+                <h3 class="text-xl font-bold tracking-wide text-white">
+                    Finding your next obsession
+                </h3>
+
+                <p class="mt-2 text-sm text-slate-400">
+                    Loading title details...
+                </p>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div class="h-1 w-40 overflow-hidden rounded-full bg-white/10">
+                <div class="h-full w-1/2 animate-pulse rounded-full bg-primary"></div>
+            </div>
+
+        </div>
+    </div>
 
     <script type="module" src="src/javascript/app.js"></script>
 </body>

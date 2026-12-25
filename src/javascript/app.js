@@ -377,10 +377,12 @@ function render() {
 
                 </div>
 
-            </div>`
+                </div>`
 
+    detailPanel.appendChild(panel)
+
+    // ------- Add to watch list
     const addToWatchlistBtn = panel.querySelector("[data-title-id-render]")
-
     addToWatchlistBtn.addEventListener("click", () => {
 
         const watchlist = JSON.parse(localStorage.getItem("watchlist")) || []
@@ -403,11 +405,10 @@ function render() {
         showToast("Added to your watchlist!", "success")
 
         addToWatchlistBtn.innerHTML = `
-        <i class="icon"></i>
+        <i class="icon"></i>
         Added to Watchlist`
     })
 
-    detailPanel.appendChild(panel)
 
     // ------- CLOSING THE DETAIL PANEL
     detailPanel.addEventListener("click", (e) => {
@@ -452,7 +453,7 @@ globalSearch.addEventListener("input", () => {
 
         try {
             searchResults.innerHTML = `
-            <p class="p-4 text-sm text-text-muted">Searching...</p>`
+            <p class=" p-4 text-sm text-text-muted">Searching...</p>`
 
             searchResults.classList.remove("hidden")
 
@@ -544,11 +545,15 @@ globalSearch.addEventListener("input", () => {
 
                 // Open selected title
                 resultButton.addEventListener("click", async () => {
-                    try {
-                        searchResults.classList.add("hidden")
-                        globalSearch.value = titleName
 
+                    searchResults.classList.add("hidden")
+                    globalSearch.value = titleName
+
+                    loading()
+
+                    try {
                         staticTitle = null
+
                         finalResult = await dynamicTitles(titleName, result.id)
 
                         detailPanel.classList.remove("hidden")
@@ -556,6 +561,11 @@ globalSearch.addEventListener("input", () => {
 
                     } catch (error) {
                         console.error("Unable to load title:", error)
+
+                        showToast("Couldn't load title details. Please try again.", "error")
+
+                    } finally {
+                        clearLoading()
                     }
                 })
 
@@ -575,8 +585,7 @@ globalSearch.addEventListener("input", () => {
     }, 1000)
 })
 
-// ------- WatchList ------- //
-
+// ------- WATCHLIST ------- //
 const watchlistPlaceholder = document.getElementById('watchlistPlaceholder')
 const watchlistEmptyState = document.getElementById('watchlistEmptyState')
 
@@ -688,10 +697,8 @@ function renderWatchlist() {
     })
 }
 
-renderWatchlist()
-
+// ------- TOAST ------- //
 const toastContainer = document.getElementById("toastContainer")
-
 function showToast(message, type = "success") {
 
     const toast = document.createElement("div")
@@ -725,3 +732,19 @@ function showToast(message, type = "success") {
 
     }, 3000)
 }
+
+// ------- LOADING ------- //
+const loadingContainer = document.getElementById('loadingContainer')
+let loadMessage
+
+function loading() {
+    loadingContainer.classList.remove("hidden")
+    loadingContainer.classList.add("flex")
+}
+
+function clearLoading() {
+    loadingContainer.classList.add("hidden")
+    loadingContainer.classList.remove("flex")
+}
+
+renderWatchlist()
